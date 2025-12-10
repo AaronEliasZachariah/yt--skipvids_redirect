@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3, 
+    "name": "Skipvids Redirector",
+    "version": "1.0",
+    "permissions": [
+        "tabs"
+    ],
+    "host_permissions": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*",
+        "*://youtu.be/*"    
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}
