@@ -39,8 +39,15 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (changeInfo.status === 'loading' && tab.url) {
         const url = tab.url;
         
+        
+        //console.log(url)
+        
         // Check if it's a YouTube URL
-        if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        if (url === "youtube.com" || url == "https://www.youtube.com/"){
+            const skipVidsUrl = "https://skipvids.com/myplaylist?plid=watch-later";
+            chrome.tabs.update(tabId, {url: skipVidsUrl});
+        }
+        else if (url.includes('youtube.com') || url.includes('youtu.be')) {
             const skipVidsUrl = transformToSkipVids(url);
             
             if (skipVidsUrl && skipVidsUrl !== url) {
